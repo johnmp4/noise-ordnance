@@ -117,7 +117,7 @@ Bug reports and pull requests are welcome — please open an issue first for any
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](https://github.com/johnmp4/noise-ordnance/blob/main/LICENSE).
 
 Copyright (c) 2026 John Peterman.
 
