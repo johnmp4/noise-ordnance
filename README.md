@@ -1,6 +1,6 @@
 # Noise Ordnance
 
-A neural-network noise reduction plugin for Linux (LV2, with VST3 from the same build). DeepFilterNet kills hiss and broadband noise; a traditional notch cascade handles mains hum. Built for post-production (podcast dialogue, stream VODs, recorded tracks) where you want the noise gone and the voice untouched.
+A neural-network noise reduction plugin for Linux (LV2 and VST3), Windows (VST3), and macOS (VST3, Intel-only, macOS 10.15 and newer). DeepFilterNet kills hiss and broadband noise; a traditional notch cascade handles mains hum. Built for post-production (podcast dialogue, stream VODs, recorded tracks) where you want the noise gone and the voice untouched.
 
 - 📖 **Documentation:** https://plugins.johnpeterman.me/noise-ordnance
 - 💻 **Source:** https://github.com/johnmp4/noise-ordnance
@@ -11,18 +11,20 @@ A neural-network noise reduction plugin for Linux (LV2, with VST3 from the same 
 
 ## Install
 
-Today, install is a source build. Release builds are produced by CI (GitHub Actions) for Linux, Windows, and macOS.
+Download the release for your OS from the [Releases page](https://github.com/johnmp4/noise-ordnance/releases), unzip it, and copy the bundle to the folder your host looks in:
 
-Prerequisites: a C++17 toolchain, `make`, `pkg-config`, `git`, `python3`, and SpeexDSP (`libspeexdsp-dev` on Debian/Ubuntu). The install script sets up a project-local Rust toolchain for you if `cargo` isn't already available.
+| OS | Bundle | Install to |
+|----|--------|-----------|
+| Linux | `NoiseOrdnance.lv2` | `~/.lv2` |
+| Linux | `NoiseOrdnance.vst3` | `~/.vst3` |
+| Windows | `NoiseOrdnance.vst3` | `C:\Program Files\Common Files\VST3` (needs administrator approval) |
+| macOS | `NoiseOrdnance.vst3` | `~/Library/Audio/Plug-Ins/VST3` |
 
-```bash
-bash third_party/install-third-party.sh   # clones DPF + DeepFilterNet (pinned), builds libDF, downloads models
-bash build-test-install.sh                # full pipeline: release build + full test set, then install
-```
+The models are included in the release bundles — nothing else to download. LV2 is Linux-only; Windows and macOS are VST3. The Linux build runs on Ubuntu 22.04 and newer (glibc 2.35 floor); the macOS build is Intel-only and needs macOS 10.15 or newer.
 
-The pipeline is three scripts: `validate-build.sh` is the release build (all targets plus the full test set, no install), `install.sh` installs already-built bundles (Linux `~/.lv2` + `~/.vst3`; Windows `C:\Program Files\Common Files\VST3`, with admin approval requested), and `debug.sh` is a quick debug build that asks whether to install after. `build-test-install.sh` just runs validate-build followed by install, in one command.
+Load the bundle in your host. If the plugin loads but does nothing, check the bundle's `models/` directory first: a bundle without models runs dry passthrough by design.
 
-Load the LV2 or VST3 bundle in your host. Model files are downloaded during the install step and copied into each bundle's `models/` directory — if the plugin loads but does nothing, check that directory first: a bundle without models runs dry passthrough by design.
+To build from source instead, see [Building](#building).
 
 ## The chain
 
@@ -34,7 +36,7 @@ Dual-mono: stereo is two independent engines, one per channel. Each channel runs
 4. **Aggressiveness** — a global cap on how hard the model can cut, in dB (0–100, default 100 = no limit). Lowering the cap leaves more of the original in the output. This is the knob that keeps the "metallic" edge out.
 5. **Wet/dry mix** — the Reduction knob, with smoothed transitions so automation doesn't zip.
 
-## Parameters (10)
+## Parameters (9)
 
 | # | Knob | Range | Default | Notes |
 |---|------|-------|---------|-------|
@@ -86,7 +88,7 @@ bash validate-build.sh                    # release build: all targets + full te
 bash install.sh                           # installs the built bundles
 ```
 
-The scripts, by role: `validate-build.sh` is the release build — plain `make` (LV2 + VST3), LV2 TTL generation, model copy into the bundles, then the full test set in order (drills, unit tests, latency, LV2 smoke, parameter contract, harness settings, pumping check). `install.sh` copies already-built bundles to the OS destinations (Linux `~/.lv2` + `~/.vst3`; Windows `C:\Program Files\Common Files\VST3`, VST3 only, asking for admin approval when the shell isn't elevated). `debug.sh` is the quick debug build with an install prompt after. `build-test-install.sh` is just validate-build followed by install, in one command.
+The scripts, by role: `validate-build.sh` is the release build — plain `make` (LV2 + VST3 on Linux; VST3 on Windows and macOS), LV2 TTL generation, model copy into the bundles, then the full test set in order (drills, unit tests, latency, LV2 smoke, parameter contract, harness settings, pumping check). `install.sh` copies already-built bundles to the OS destinations (Linux `~/.lv2` + `~/.vst3`; Windows `C:\Program Files\Common Files\VST3`, VST3 only, asking for admin approval when the shell isn't elevated; macOS `~/Library/Audio/Plug-Ins/VST3`, VST3 only). `debug.sh` is the quick debug build with an install prompt after. `build-test-install.sh` is just validate-build followed by install, in one command.
 
 Release builds run on GitHub Actions (`.github/workflows/release-build.yml`) from a frozen environment, so a release binary is reproducible: Linux builds on Ubuntu 22.04 (glibc 2.35 floor, so the binary runs on 22.04 and newer), Windows builds with MSYS2 MinGW64, and macOS builds Intel-only with a 10.15 floor. The workflow produces zip bundles with the models included, runs on pushes to main and pull requests targeting main (plus manual dispatch), and checks for a non-executable stack, no dynamic speex dependency, and a portable bundle size. Rust is pinned to 1.99.1 on all three jobs.
 
@@ -115,7 +117,7 @@ Bug reports and pull requests are welcome — please open an issue first for any
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](https://github.com/johnmp4/noise-ordnance/blob/main/LICENSE).
 
 Copyright (c) 2026 John Peterman.
 

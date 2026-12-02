@@ -24,7 +24,7 @@ links:
 
 A free, open-source neural denoiser for recorded speech: podcast
 dialogue, voiceover, audiobook narration, video dialogue. On Linux
-(LV2 and VST3) and Windows (VST3). Instead of a black box, you get ten
+(LV2 and VST3), Windows (VST3), and macOS (VST3). Instead of a black box, you get nine
 controls over how hard it works, and a monitor that lets you hear
 exactly what's being removed.
 
@@ -69,7 +69,7 @@ The same recorded speech clip, with hiss and mains hum — first raw, then throu
 ## Who it's for
 
 - Podcast, voiceover, audiobook: recorded tracks, where latency is irrelevant and one instance on a desktop is nothing.
-- Video dialogue: location audio cleanup in Ardour, REAPER, Audacity 4, and VST3 editors on Linux and Windows.
+- Video dialogue: location audio cleanup in Ardour, REAPER, Audacity 4, and VST3 editors on Linux, Windows, and macOS.
 - Streamers with a DAW chain: mic through Ardour or REAPER into OBS, where the built-in suppression isn't enough for heavy or non-stationary noise.
 
 ## Under the hood
@@ -77,4 +77,4 @@ The same recorded speech clip, with hiss and mains hum — first raw, then throu
 - Open source, MIT. Source, releases, and issues are linked below.
 - Runs at 128-sample blocks in Ardour and Carla: inference lives on a worker thread, so the audio thread stays clear of the model's deadline.
 - Tested, not just built: the unit suite covers block-size invariance, exact latency, and bypass alignment, and the drill suite gates hiss and hum on real speech, not tones.
-- Install today is a source build — build it, then `install.sh` puts the bundles where your host looks (Linux `~/.lv2` and `~/.vst3`; Windows `C:\Program Files\Common Files\VST3`). Release builds are produced by CI for Linux, Windows, and macOS.
+- Install from the [release](https://github.com/johnmp4/noise-ordnance/releases): download the zip for your OS, unzip, and copy the bundle where your host looks (Linux `~/.lv2` and `~/.vst3`; Windows `C:\Program Files\Common Files\VST3`; macOS `~/Library/Audio/Plug-Ins/VST3`). The models are included in the bundle. To build from source instead, see [Building](docs/#building).
