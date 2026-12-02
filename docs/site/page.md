@@ -24,7 +24,7 @@ links:
 
 A free, open-source neural denoiser for recorded speech: podcast
 dialogue, voiceover, audiobook narration, video dialogue. On Linux
-(LV2 and VST3) and Windows (VST3). Instead of a black box, you get ten
+(LV2 and VST3) and Windows (VST3). Instead of a black box, you get nine
 controls over how hard it works, and a monitor that lets you hear
 exactly what's being removed.
 
