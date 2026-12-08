@@ -4,11 +4,11 @@ tagline: A neural denoiser you can steer.
 tagline_em: DeepFilterNet's brain, your hands on the controls.
 formats: LV2 · VST3
 theme_bg: #050a06
-theme_panel: #0a140c
-theme_panel_edge: #1d3320
+theme_panel: #14241a
+theme_panel_edge: #2a4a2e
 theme_text: #c8f0c8
 theme_muted: #6a9a6e
-theme_dim: #3f5a42
+theme_dim: #5d845d
 theme_amber: #4ade80
 theme_led: #33ff66
 stats:
