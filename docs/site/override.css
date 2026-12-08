@@ -58,13 +58,14 @@ h1, .stat .num {
   text-shadow: 0 0 12px rgba(74,222,128,.45);
 }
 .slot {
-  background: linear-gradient(#0f2413, #081208);
+  background: linear-gradient(#1e4225, #0f1f12);
+  border-color: #335938;
 }
 .slot[aria-current="page"] .led {
   box-shadow: 0 0 12px var(--led);
 }
 .wave {
-  background: repeating-linear-gradient(90deg, #2a5a30 0 2px, transparent 2px 7px);
+  background: repeating-linear-gradient(90deg, #3f7a46 0 2px, transparent 2px 7px);
 }
 .links a:hover {
   border-color: var(--amber);
@@ -74,4 +75,72 @@ h1, .stat .num {
   .faceplate::before, .faceplate::after {
     display: none;
   }
+}
+
+/* ---- consent dialog: radar theme ---- */
+/* The container injects its own <style> for .gtm-consent-* after the site
+   stylesheets load, so these rules carry a little extra specificity
+   (body ...) to win. !important is used only on the accept button,
+   where the container's own rule uses it. */
+body .gtm-consent-banner {
+  background: var(--panel);
+  color: var(--text);
+  border-top: 1px solid var(--panel-edge);
+  font-family: var(--sans);
+  box-shadow: 0 -2px 12px rgba(0,0,0,.5);
+}
+body .gtm-consent-dialog {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--panel-edge);
+  border-radius: 12px;
+  font-family: var(--sans);
+  box-shadow: 0 10px 30px rgba(0,0,0,.55), 0 0 24px rgba(74,222,128,.12);
+}
+body .gtm-consent-dialog h2 {
+  color: var(--text);
+  text-shadow: 0 0 12px rgba(74,222,128,.45);
+}
+body .gtm-consent-dialog label {
+  color: var(--muted);
+}
+body .gtm-consent-banner p,
+body .gtm-consent-dialog p {
+  color: var(--text);
+}
+body .gtm-consent-banner button,
+body .gtm-consent-dialog button {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  background: linear-gradient(#1e4225, #0f1f12);
+  color: var(--text);
+  border: 1px solid #335938;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 #0b0d0f, inset 0 1px 0 rgba(255,255,255,.08);
+}
+body .gtm-consent-banner button:hover,
+body .gtm-consent-dialog button:hover {
+  border-color: var(--amber);
+}
+body .gtm-consent-btn-accept {
+  background: var(--led) !important;
+  color: #04140a !important;
+  border-color: var(--led) !important;
+  box-shadow: 0 0 12px rgba(74,222,128,.45) !important;
+}
+body .gtm-consent-prefs-button {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+body .gtm-consent-prefs-button:hover {
+  color: var(--text);
+  border-color: var(--amber);
 }
