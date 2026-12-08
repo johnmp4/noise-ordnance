@@ -58,13 +58,14 @@ h1, .stat .num {
   text-shadow: 0 0 12px rgba(74,222,128,.45);
 }
 .slot {
-  background: linear-gradient(#0f2413, #081208);
+  background: linear-gradient(#1e4225, #0f1f12);
+  border-color: #335938;
 }
 .slot[aria-current="page"] .led {
   box-shadow: 0 0 12px var(--led);
 }
 .wave {
-  background: repeating-linear-gradient(90deg, #2a5a30 0 2px, transparent 2px 7px);
+  background: repeating-linear-gradient(90deg, #3f7a46 0 2px, transparent 2px 7px);
 }
 .links a:hover {
   border-color: var(--amber);
@@ -113,9 +114,9 @@ body .gtm-consent-dialog button {
   font-size: 13px;
   letter-spacing: .08em;
   text-transform: uppercase;
-  background: linear-gradient(#0f2413, #081208);
+  background: linear-gradient(#1e4225, #0f1f12);
   color: var(--text);
-  border: 1px solid var(--panel-edge);
+  border: 1px solid #335938;
   border-radius: 8px;
   box-shadow: 0 2px 0 #0b0d0f, inset 0 1px 0 rgba(255,255,255,.08);
 }
