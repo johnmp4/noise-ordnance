@@ -219,7 +219,7 @@ jobs:
 
       - name: Apply DPF PR #563 (Audacity parameter-sync test)
         run: |
-          cd third_party/dpf && git apply ../../third_party/dpf-pr563.patch && git diff --stat
+          cd third_party/dpf && (git apply --ignore-whitespace ../../third_party/dpf-pr563.patch || patch -p1 --ignore-whitespace < ../../third_party/dpf-pr563.patch) && git diff --stat
 
       - name: Build VST3
         run: |
