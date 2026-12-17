@@ -24,14 +24,14 @@ links:
 
 A free, open-source neural denoiser for recorded speech: podcast
 dialogue, voiceover, audiobook narration, video dialogue. On Linux
-(LV2 and VST3), Windows (VST3), and macOS (VST3). Instead of a black box, you get nine
+(LV2 and VST3), Windows (VST3), and macOS (VST3, Intel-only, macOS 10.15 and newer). Instead of a black box, you get nine
 controls over how hard it works, and a monitor that lets you hear
 exactly what's being removed.
 
 Built on [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet),
 running DF3, the post-production model. A traditional notch-filter
 bank handles mains hum ahead of the model. Latency is reported to
-the host for delay compensation: 5616 samples (117 ms), from the
+the host for delay compensation: 5616 samples (117 ms at 48 kHz), from the
 model's lookahead, on tracks you have already recorded.
 
 Tune it by ear: enable Delta Monitor, set Aggressiveness to full,
@@ -70,7 +70,7 @@ The same recorded speech clip, with hiss and mains hum — first raw, then throu
 
 - Podcast, voiceover, audiobook: recorded tracks, where latency is irrelevant.
 - Video dialogue: location audio cleanup in Ardour, REAPER, and VST3 editors on Linux, Windows, and macOS.
-- Streamers with a DAW chain: mic through Ardour or REAPER into OBS, where the built-in suppression isn't enough for heavy or non-stationary noise.
+- Streamers with a DAW chain: mic through Ardour or REAPER into OBS, where the built-in suppression isn't enough for heavy or non-stationary noise. Set the OBS Sync Offset to -117 ms at 48 kHz to compensate for the plugin latency.
 
 ## Under the hood
 
