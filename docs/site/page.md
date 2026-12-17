@@ -68,7 +68,7 @@ The same recorded speech clip, with hiss and mains hum — first raw, then throu
 
 ## Who it's for
 
-- Podcast, voiceover, audiobook: recorded tracks, where latency is irrelevant and one instance on a desktop is nothing.
+- Podcast, voiceover, audiobook: recorded tracks, where latency is irrelevant.
 - Video dialogue: location audio cleanup in Ardour, REAPER, and VST3 editors on Linux, Windows, and macOS.
 - Streamers with a DAW chain: mic through Ardour or REAPER into OBS, where the built-in suppression isn't enough for heavy or non-stationary noise.
 
