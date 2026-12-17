@@ -70,7 +70,7 @@ The same recorded speech clip, with hiss and mains hum — first raw, then throu
 
 - Podcast, voiceover, audiobook: recorded tracks, where latency is irrelevant.
 - Video dialogue: location audio cleanup in Ardour, REAPER, and VST3 editors on Linux, Windows, and macOS.
-- Streamers with a DAW chain: mic through Ardour or REAPER into OBS, where the built-in suppression isn't enough for heavy or non-stationary noise. Set the OBS Sync Offset to -117 ms at 48 kHz to compensate for the plugin latency.
+- Streamers with a DAW chain: mic through Ardour or REAPER into OBS, when the built-in suppression isn't enough for heavy or non-stationary noise. Set the OBS Sync Offset to -117 ms at 48 kHz to compensate for the plugin latency.
 
 ## Under the hood
 
