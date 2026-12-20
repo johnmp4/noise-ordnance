@@ -46,6 +46,13 @@ public:
   void initParameter(uint32_t index, Parameter& param) override {
     switch (index) {
       case 0:
+        // Designated bypass: hosts that support a bypass control
+        // (LV2 enabled port, VST3 bypass) drive this parameter
+        // instead of skipping run(), so bypassed audio stays on the
+        // latency-matched dry path and reported latency is unchanged.
+        // DPF exports the LV2 port as lv2_enabled (inverted); the
+        // symbol below applies to the other formats.
+        param.designation = kParameterDesignationBypass;
         param.hints = kParameterIsAutomatable | kParameterIsBoolean;
         param.name = "Bypass";
         param.symbol = "bypass";
