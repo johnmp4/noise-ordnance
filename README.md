@@ -40,7 +40,7 @@ Dual-mono: stereo is two independent engines, one per channel. Each channel runs
 
 | # | Knob | Range | Default | Notes |
 |---|------|-------|---------|-------|
-| 0 | Bypass | on/off | off | True bypass (delay-compensated dry, untrimmed — the A/B reference) |
+| 0 | Bypass | on/off | off | True bypass (delay-compensated dry, untrimmed — the A/B reference). The host's bypass button drives this parameter; LV2 hosts present it as Enabled (on = processing) |
 | 1 | Input Trim | −12 to +12 dB | 0 dB | Hit the model at a healthy level |
 | 2 | Hum Filter | on/off | off | The notch cascade |
 | 3 | Hum Freq | 50 / 60 Hz | 60 Hz | Match your wall power |
@@ -67,7 +67,7 @@ From the repo's drill suite, real speech + noise recordings, not synth tones (De
 |-------|---------------------------|----------------------|
 | DeepFilterNet3 | 5616 | 117 |
 
-Measured by speech cross-correlation (`tests/check-latency.py`, confirmed by an in-process unit test that agrees to the sample). Impulse and noise-burst probes do not work for this model: it gates near-silent frames and suppresses stationary noise, so only speech gives a measurable output. Each total is the wet-start prefix (4096 samples) plus chain lag (STFT + lookahead + resamplers); the wet-start prefix also means the first ~85 ms of a stream is dry, by design. Re-measure if the model files change: a new upstream tarball can change a model's internal delay, and a stale table makes the host compensate by the wrong amount.
+Measured by speech cross-correlation (`tests/check-latency.py`, confirmed by an in-process unit test that agrees to the sample). Impulse and noise-burst probes do not work for this model: it gates near-silent frames and suppresses stationary noise, so only speech gives a measurable output. Each total is the wet-start prefix (4096 samples) plus chain lag (STFT + lookahead + resamplers); the wet-start prefix also means the first ~85 ms of a stream is dry, by design. Re-measure if the model files change: a new upstream tarball can change a model's internal delay, and a stale table makes the host compensate by the wrong amount. Reported latency is the same whether the plugin is bypassed or processing, so host delay compensation holds through bypass.
 
 ### Drill results (DeepFilterNet3, default settings)
 
