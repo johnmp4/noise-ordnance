@@ -46,7 +46,7 @@ voice in the delta is faint. That's your sweet spot.
 - Aggressiveness: a cap on how deep the cuts go, the knob that keeps the metallic edge out
 - Postfilter Strength: DeepFilterNet's perceptual cleanup stage (0 = off)
 - Delta Monitor: listen to dry-minus-wet, hear exactly what's removed
-- Bypass that keeps timing: delayed dry at full reported latency, so A/B comparisons don't shift
+- Bypass that keeps timing: delayed dry at full reported latency, so A/B comparisons don't shift — including with the host's own bypass button
 
 ## Before / after
 
