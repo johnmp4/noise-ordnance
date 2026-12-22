@@ -32,7 +32,11 @@ public:
   const char* getLabel() const override { return DISTRHO_PLUGIN_LABEL; }
   const char* getMaker() const override { return DISTRHO_PLUGIN_MAKER; }
   const char* getLicense() const override { return DISTRHO_PLUGIN_LICENSE; }
-  uint32_t getVersion() const override { return d_version(1, 0, 0); }
+  uint32_t getVersion() const override {
+    return d_version(NOISE_ORDNANCE_VERSION_MAJOR,
+                     NOISE_ORDNANCE_VERSION_MINOR,
+                     NOISE_ORDNANCE_VERSION_PATCH);
+  }
 
   // Parameter order (hosts display in index order): intermixed so related
   // parameters group in flat lists (Carla stacks all parameters in port

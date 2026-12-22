@@ -18,3 +18,8 @@
 #define DISTRHO_PLUGIN_MAKER "Jay Peterman"
 #define DISTRHO_PLUGIN_LICENSE "MIT"
 #define DISTRHO_PLUGIN_UNIQUE_ID NORD
+
+// Single source for the plugin version; getVersion() reads these.
+#define NOISE_ORDNANCE_VERSION_MAJOR 1
+#define NOISE_ORDNANCE_VERSION_MINOR 0
+#define NOISE_ORDNANCE_VERSION_PATCH 1
