@@ -217,6 +217,10 @@ jobs:
           export PATH="$(cygpath -u "$USERPROFILE")/.cargo/bin:$PATH"
           bash third_party/install-third-party.sh
 
+      - name: Apply DPF PR #563 (Audacity parameter-sync test)
+        run: |
+          cd third_party/dpf && (git apply --ignore-whitespace ../../third_party/dpf-pr563.patch || patch -p1 --ignore-whitespace < ../../third_party/dpf-pr563.patch) && git diff --stat
+
       - name: Build VST3
         run: |
           export PATH="$(cygpath -u "$USERPROFILE")/.cargo/bin:$PATH"
