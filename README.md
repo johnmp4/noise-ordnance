@@ -22,6 +22,8 @@ Download the release for your OS from the [Releases page](https://github.com/joh
 
 The models are included in the release bundles — nothing else to download. LV2 is Linux-only; Windows and macOS are VST3. The Linux build runs on Ubuntu 22.04 and newer (glibc 2.35 floor); the macOS build is Intel-only and needs macOS 10.15 or newer.
 
+**macOS first load:** the release build is not signed or notarized, so macOS may block it the first time your host scans or loads it, and the plugin may not appear. If that happens, open System Settings → Privacy & Security (on older macOS, System Preferences → Security & Privacy → General), find the message about Noise Ordnance being blocked, and click **Open Anyway**. Then rescan plugins in your host. You should only need to do this once per downloaded copy; a fresh download may prompt again.
+
 Load the bundle in your host. If the plugin loads but does nothing, check the bundle's `models/` directory first: a bundle without models runs dry passthrough by design.
 
 To build from source instead, see [Building](#building).
