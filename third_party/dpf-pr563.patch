@@ -39,6 +39,7 @@ index 17b81b8f8..3a0cdb71b 100644
 +                   #endif
 +
 +                    const int32_t pcount = v3_cpp_obj(queue)->get_point_count(queue);
++
 +                    if (pcount <= 0)
 +                        continue;
 +
@@ -74,4 +75,3 @@ index 17b81b8f8..3a0cdb71b 100644
  
          return V3_OK;
      }
- 
