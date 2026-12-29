@@ -125,7 +125,7 @@ else
 fi
 
 echo "--- dpf: applying carried PR #563 patch ---"
-if git -C "$TP/dpf" apply --reverse --check "$DPF_PATCH" 2>/dev/null; then
+if git -C "$TP/dpf" apply --ignore-whitespace --reverse --check "$DPF_PATCH" 2>/dev/null; then
   if git -C "$TP/dpf" diff --quiet -- "$DPF_PATCHED_FILE"; then
     echo "  WARNING: patch already present in a clean DPF tree, so it"
     echo "  has likely landed upstream. Remove third_party/dpf-pr563.patch"
@@ -133,8 +133,8 @@ if git -C "$TP/dpf" apply --reverse --check "$DPF_PATCH" 2>/dev/null; then
   else
     echo "  already applied, skipping"
   fi
-elif git -C "$TP/dpf" apply --check "$DPF_PATCH" 2>/dev/null; then
-  git -C "$TP/dpf" apply "$DPF_PATCH"
+elif git -C "$TP/dpf" apply --ignore-whitespace --check "$DPF_PATCH" 2>/dev/null; then
+  git -C "$TP/dpf" apply --ignore-whitespace "$DPF_PATCH"
   echo "  applied"
 else
   echo "FAIL: third_party/dpf-pr563.patch does not apply to this DPF"
