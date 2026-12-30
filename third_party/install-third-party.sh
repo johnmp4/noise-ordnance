@@ -102,13 +102,45 @@ echo "--- deepfilternet: downloading model files ---"
 bash "$TP/download-models.sh"
 
 # --- DPF ---
+# Carried patch: DPF PR #563 by Peter Blümer
+# (https://github.com/DISTRHO/DPF/pull/563), not yet merged upstream.
+# Without it, VST3 parameter changes flushed by a host through a
+# zero-sample process call never reach the plugin, and a plugin
+# without a separate controller does not retain values set through
+# setParamNormalized, so host generic UIs (Audacity) show stale
+# parameter values. Drop third_party/dpf-pr563.patch and this block
+# once the fix is in upstream DPF. DPF is ISC-licensed.
+DPF_PATCH="$TP/dpf-pr563.patch"
+DPF_PATCHED_FILE="distrho/src/DistrhoPluginVST3.cpp"
 if [ -d "$TP/dpf/.git" ]; then
   echo "--- dpf: already cloned, updating ---"
+  # Reset the patched file first so a previously applied patch does
+  # not block the fast-forward pull; it is re-applied below.
+  (cd "$TP/dpf" && git checkout -- "$DPF_PATCHED_FILE" 2>/dev/null || true)
   (cd "$TP/dpf" && git pull --ff-only)
 else
   echo "--- dpf: cloning DISTRHO/DPF ---"
   rm -rf "$TP/dpf"
   git clone https://github.com/DISTRHO/DPF.git "$TP/dpf"
+fi
+
+echo "--- dpf: applying carried PR #563 patch ---"
+if git -C "$TP/dpf" apply --ignore-whitespace --reverse --check "$DPF_PATCH" 2>/dev/null; then
+  if git -C "$TP/dpf" diff --quiet -- "$DPF_PATCHED_FILE"; then
+    echo "  WARNING: patch already present in a clean DPF tree, so it"
+    echo "  has likely landed upstream. Remove third_party/dpf-pr563.patch"
+    echo "  and the patch block in install-third-party.sh."
+  else
+    echo "  already applied, skipping"
+  fi
+elif git -C "$TP/dpf" apply --ignore-whitespace --check "$DPF_PATCH" 2>/dev/null; then
+  git -C "$TP/dpf" apply --ignore-whitespace "$DPF_PATCH"
+  echo "  applied"
+else
+  echo "FAIL: third_party/dpf-pr563.patch does not apply to this DPF"
+  echo "  checkout. Upstream DPF has moved; re-check PR #563 and"
+  echo "  refresh or drop the carried patch before building."
+  exit 1
 fi
 
 # --- SpeexDSP check ---
