@@ -22,4 +22,4 @@
 // Single source for the plugin version; getVersion() reads these.
 #define NOISE_ORDNANCE_VERSION_MAJOR 1
 #define NOISE_ORDNANCE_VERSION_MINOR 0
-#define NOISE_ORDNANCE_VERSION_PATCH 1
+#define NOISE_ORDNANCE_VERSION_PATCH 2
