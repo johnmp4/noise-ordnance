@@ -60,12 +60,14 @@
 #     out double-zipped.
 #   - The `ldd` / objdump checks below assert the copy-to-folder goal:
 #     no libspeexdsp.so on Linux, no non-system DLLs on Windows.
-#   - Artifact timestamps are normalized to a fixed past date in each
-#     staging step. Zip stores naive local times and the runners are
-#     UTC, so an unnormalized bundle unzips with a future mtime for
-#     users west of UTC; Ardour's VST3 cache check then fails and it
-#     blacklists the plugin. A fixed past date is never in the future
-#     in any timezone.
+#   - Artifact timestamps are set to build time minus 14 hours in
+#     each staging step. Zip stores naive local times and the runners
+#     are UTC, so an unnormalized bundle unzips with a future mtime
+#     for users west of UTC; Ardour's VST3 cache check then fails and
+#     it blacklists the plugin. Minus 14h (the largest UTC offset)
+#     is never in the future in any timezone, and still increases
+#     every build so hosts rescan on upgrade. A fixed date would
+#     break that rescan: the mtime would never change.
 #   - A green CI run does not replace loading the built plugin in a
 #     host and playing audio through it — that manual check still stands.
 
@@ -169,9 +171,10 @@ jobs:
           mkdir -p dist/linux-vst3 dist/linux-lv2
           cp -r third_party/bin/NoiseOrdnance.vst3 dist/linux-vst3/
           cp -r third_party/bin/NoiseOrdnance.lv2 dist/linux-lv2/
-          # Normalize timestamps (see header): a future mtime after
-          # unzip makes Ardour blacklist the VST3.
-          find dist -exec touch -t 202001010000 {} +
+          # Timestamps: build time minus 14h (see header). A future
+          # mtime after unzip makes Ardour blacklist the VST3.
+          TS=$(date -u -d '14 hours ago' +%Y%m%d%H%M.%S)
+          find dist -exec touch -t "$TS" {} +
 
       - name: Upload Linux VST3 bundle
         uses: actions/upload-artifact@v4
@@ -252,8 +255,9 @@ jobs:
           # or the download comes out double-zipped.
           mkdir -p dist/windows-vst3
           cp -r third_party/bin/NoiseOrdnance.vst3 dist/windows-vst3/
-          # Normalize timestamps (see header).
-          find dist -exec touch -t 202001010000 {} +
+          # Timestamps: build time minus 14h (see header).
+          TS=$(date -u -d '14 hours ago' +%Y%m%d%H%M.%S)
+          find dist -exec touch -t "$TS" {} +
 
       - name: Upload Windows VST3 bundle
         uses: actions/upload-artifact@v4
@@ -329,8 +333,9 @@ jobs:
           # or the download comes out double-zipped.
           mkdir -p dist/macos-vst3
           cp -r third_party/bin/NoiseOrdnance.vst3 dist/macos-vst3/
-          # Normalize timestamps (see header).
-          find dist -exec touch -t 202001010000 {} +
+          # Timestamps: build time minus 14h (see header). BSD date.
+          TS=$(date -u -v-14H +%Y%m%d%H%M.%S)
+          find dist -exec touch -t "$TS" {} +
 
       - name: macOS smoke check (bundles + models)
         run: |
